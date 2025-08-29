@@ -1,0 +1,37 @@
+@import '../../../assets/styles/theme.scss';
+
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 5% $padding-standard $padding-standard $padding-standard;
+  height: 100vh;
+  background-color: #f5f5f5;
+  font-family: $font-family;
+}
+form {
+  display: flex;
+  flex-direction: column;
+}
+.register-card {
+  background-color: rgb(246, 250, 255);
+  padding: $padding-standard;
+  border-radius: $border-radius;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+button {
+  background-color: $primary-color !important;
+  color: $secondary-color !important;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.disabled-button {
+  background-color: $disabled-button !important;
+  color: $secondary-color !important;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
