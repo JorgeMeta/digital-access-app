@@ -1,4 +1,4 @@
-import { Component, signal, OnInit } from '@angular/core';
+import { Component, signal, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators, FormGroup } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -7,14 +7,19 @@ import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-register',
+  standalone: true,
   imports: [CommonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule],
   templateUrl: './register.html',
-  styleUrl: './register.scss',
+  styleUrls: ['./register.scss'], // corrigi styleUrl -> styleUrls
 })
-export class Register {
-  constructor(private fb: FormBuilder) {}
+export class Register implements OnInit {
+  private fb = inject(FormBuilder); // substitui o constructor
+
   form!: FormGroup;
   x = 1;
+
+  shoPassword = signal(false);
+
   ngOnInit() {
     this.form = this.fb.group({
       fullName: ['', Validators.required],
@@ -24,10 +29,9 @@ export class Register {
     });
   }
 
-  shoPassword = signal(false);
   submit() {
     if (this.form.valid) {
-      console.log('Register data: ', this.form.valid);
+      console.log('Register data: ', this.form.value);
     }
   }
 }
