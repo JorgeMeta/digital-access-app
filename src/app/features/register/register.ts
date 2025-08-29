@@ -1,6 +1,6 @@
 import { Component, signal, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, Validators, FormGroup } from '@angular/forms';
+import { FormBuilder, Validators, FormGroup } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
@@ -8,15 +8,14 @@ import { MatButtonModule } from '@angular/material/button';
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule],
+  imports: [CommonModule, MatFormFieldModule, MatInputModule, MatButtonModule],
   templateUrl: './register.html',
-  styleUrls: ['./register.scss'], // corrigi styleUrl -> styleUrls
+  styleUrls: ['./register.scss'],
 })
 export class Register implements OnInit {
-  private fb = inject(FormBuilder); // substitui o constructor
+  private fb = inject(FormBuilder);
 
   form!: FormGroup;
-  x = 1;
 
   shoPassword = signal(false);
 
