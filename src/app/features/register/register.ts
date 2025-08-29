@@ -14,6 +14,7 @@ import { MatButtonModule } from '@angular/material/button';
 export class Register {
   constructor(private fb: FormBuilder) {}
   form!: FormGroup;
+  x = 1;
   ngOnInit() {
     this.form = this.fb.group({
       fullName: ['', Validators.required],
